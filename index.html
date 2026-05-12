@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Глобальний моніторинг голоду</title>
+    <style>
+        :root {
+            --primary: #005088;
+            --secondary: #11caa0;
+            --bg: #f4f7f6;
+            --text: #333;
+            --card-bg: #fff;
+        }
+
+        .dark-theme {
+            --primary: #11caa0;
+            --secondary: #005088;
+            --bg: #1a202c;
+            --text: #f7fafc;
+            --card-bg: #2d3748;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--secondary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--card-bg);
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        .btn-theme {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: var(--secondary);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .chart-box {
+            height: 200px;
+            background: #eee;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .bar {
+            background: var(--primary);
+            width: 50px;
+            transition: height 1s;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="#" onclick="showSection('home')">Головна</a>
+        <a href="#" onclick="showSection('countries')">Рівень голоду</a>
+        <a href="#" onclick="showSection('climate')">Опади</a>
+        <a href="#" onclick="showSection('hazards')">Небезпеки</a>
+    </nav>
+</header>
+
+<div class="container">
+    <section id="home" class="active">
+        <h1>Проєкт: Глобальний моніторинг голоду</h1>
+        <p><strong>Hunger Map</strong> — це інтерактивний інструмент FAO, який відстежує продовольчу безпеку в реальному часі.</p>
+        <div class="card">
+            <h3>Чому це важливо?</h3>
+            <p>Голод — це не лише відсутність їжі, а й наслідок воєн, змін клімату та економічної нестабільності. Розуміння карти допомагає рятувати життя.</p>
+        </div>
+        <br>
+        <img src="https://static.wfp.org/hungermap/og-image.png" alt="Скріншот Hunger Map">
+    </section>
+
+    <section id="countries">
+        <h2>Країни з високим рівнем голоду</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Материк</th>
+                    <th>Країни</th>
+                    <th>Рівень ризику</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Африка</td>
+                    <td>Ефіопія, Нігерія, ДР Конго, Сомалі</td>
+                    <td>Критичний</td>
+                </tr>
+                <tr>
+                    <td>Азія</td>
+                    <td>Афганістан, Ємен, Сирія</td>
+                    <td>Дуже високий</td>
+                </tr>
+                <tr>
+                    <td>Латинська Америка</td>
+                    <td>Гаїті, Гватемала</td>
+                    <td>Високий</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Висновки</h3>
+        <ul>
+            <li>Найскладніша ситуація спостерігається в країнах Сахелю (Африка).</li>
+            <li>Конфлікти є головною причиною високого рівня голоду в Азії.</li>
+        </ul>
+    </section>
+
+    <section id="climate">
+        <h2>Аналіз: Опади та Голод</h2>
+        <div class="card">
+            <p><strong>Критичне мислення:</strong> Мало опадів ≠ Автоматично голод. Наприклад, Саудівська Аравія має пустельний клімат, але завдяки економіці та технологіям голоду там немає.</p>
+        </div>
+        
+        <h3>Порівняльна статистика</h3>
+        <div class="chart-box" id="chart">
+            <div class="bar" style="height: 90%;" title="Африка: 24% голоду"></div>
+            <div class="bar" style="height: 40%;" title="Азія: 11% голоду"></div>
+            <div class="bar" style="height: 25%;" title="Пд. Америка: 6% голоду"></div>
+            <div class="bar" style="height: 10%;" title="Європа: 2% голоду"></div>
+        </div>
+        <p><small>*Висота стовпців відображає рівень голоду на материках.</small></p>
+
+        <table>
+            <tr>
+                <th>Фактор впливу</th>
+                <th>Роль у подоланні голоду</th>
+            </tr>
+            <tr>
+                <td>Економіка</td>
+                <td>Можливість імпортувати їжу.</td>
+            </tr>
+            <tr>
+                <td>Технології</td>
+                <td>Штучне зрошення та стійкі до посухи культури.</td>
+            </tr>
+        </table>
+    </section>
+
+    <section id="hazards">
+        <h2>Рослинність та природні небезпеки</h2>
+        <div class="card-grid">
+            <div class="card">
+                <i class="fa-solid fa-sun"></i>
+                <h3>Посухи</h3>
+                <p>Знищують врожай та пасовища, провокуючи дефіцит продуктів.</p>
+            </div>
+            <div class="card">
+                <h3>Повені</h3>
+                <p>Руйнують логістику та склади з продовольством.</p>
+            </div>
+            <div class="card">
+                <h3>Конфлікти</h3>
+                <p>Головна перешкода для гуманітарної допомоги.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<button class="btn-theme" onclick="toggleTheme()">Змінити тему</button>
+
+<script>
+    function showSection(id) {
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function toggleTheme() {
+        document.body.classList.toggle('dark-theme');
+    }
+
+    window.onload = function() {
+        alert("Ласкаво просимо до проєкту моніторингу голоду!");
+    }
+</script>
+
+</body>
+</html>
